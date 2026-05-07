@@ -5,7 +5,7 @@
 (function () {
     'use strict';
     /**
-     * T-Rex runner.
+     * Pterodactyl runner.
      * @param {string} outerContainerId Outer containing element id.
      * @param {Object} opt_config
      * @constructor
@@ -378,8 +378,8 @@
             this.distanceMeter = new DistanceMeter(this.canvas,
                 this.spriteDef.TEXT_SPRITE, this.dimensions.WIDTH);
 
-            // Draw t-rex
-            this.tRex = new Trex(this.canvas, this.spriteDef.TREX);
+            // Draw pterodactyl
+            this.tRex = new Trex(this.canvas, this.spriteDef.PTERODACTYL);
 
             this.outerContainerEl.appendChild(this.containerEl);
 
@@ -1133,7 +1133,7 @@
     /**
      * Check for a collision.
      * @param {!Obstacle} obstacle
-     * @param {!Trex} tRex T-rex object.
+     * @param {!Trex} tRex Pterodactyl object.
      * @param {HTMLCanvasContext} opt_canvasCtx Optional canvas context for drawing
      *    collision boxes.
      * @return {Array<CollisionBox>}
@@ -1142,7 +1142,7 @@
         var obstacleBoxXPos = Runner.defaultDimensions.WIDTH + obstacle.xPos;
 
         // Adjustments are made to the bounding box as there is a 1 pixel white
-        // border around the t-rex and obstacles.
+        // border around the pterodactyl and obstacles.
         var tRexBox = new CollisionBox(
             tRex.xPos + 1,
             tRex.yPos + 1,
@@ -1519,7 +1519,7 @@
 
     //******************************************************************************
     /**
-     * T-rex game character.
+     * Pterodactyl game character.
      * @param {HTMLCanvas} canvas
      * @param {Object} spritePos Positioning within image sprite.
      * @constructor
@@ -1556,23 +1556,23 @@
 
 
     /**
-     * T-rex player config.
+     * Pterodactyl player config.
      * @enum {number}
      */
     Trex.config = {
         DROP_VELOCITY: -5,
         GRAVITY: 0.6,
-        HEIGHT: 47,
-        HEIGHT_DUCK: 25,
+        HEIGHT: 40,
+        HEIGHT_DUCK: 40,
         INIITAL_JUMP_VELOCITY: -10,
         INTRO_DURATION: 1500,
         MAX_JUMP_HEIGHT: 30,
         MIN_JUMP_HEIGHT: 30,
         SPEED_DROP_COEFFICIENT: 3,
-        SPRITE_WIDTH: 262,
+        SPRITE_WIDTH: 92,
         START_X_POS: 50,
-        WIDTH: 44,
-        WIDTH_DUCK: 59
+        WIDTH: 46,
+        WIDTH_DUCK: 46
     };
 
 
@@ -1582,15 +1582,14 @@
      */
     Trex.collisionBoxes = {
         DUCKING: [
-            new CollisionBox(1, 18, 55, 25)
+            new CollisionBox(4, 12, 38, 20)
         ],
         RUNNING: [
-            new CollisionBox(22, 0, 17, 16),
-            new CollisionBox(1, 18, 30, 9),
-            new CollisionBox(10, 35, 14, 8),
-            new CollisionBox(1, 24, 29, 5),
-            new CollisionBox(5, 30, 21, 4),
-            new CollisionBox(9, 34, 15, 4)
+            new CollisionBox(15, 15, 16, 5),
+            new CollisionBox(18, 21, 24, 6),
+            new CollisionBox(2, 14, 4, 3),
+            new CollisionBox(6, 10, 4, 7),
+            new CollisionBox(10, 8, 6, 9)
         ]
     };
 
@@ -1620,15 +1619,15 @@
      */
     Trex.animFrames = {
         WAITING: {
-            frames: [44, 0],
+            frames: [0, 46],
             msPerFrame: 1000 / 3
         },
         RUNNING: {
-            frames: [88, 132],
+            frames: [0, 46],
             msPerFrame: 1000 / 12
         },
         CRASHED: {
-            frames: [220],
+            frames: [0],
             msPerFrame: 1000 / 60
         },
         JUMPING: {
@@ -1636,7 +1635,7 @@
             msPerFrame: 1000 / 60
         },
         DUCKING: {
-            frames: [264, 323],
+            frames: [46, 0],
             msPerFrame: 1000 / 8
         }
     };
@@ -1644,8 +1643,8 @@
 
     Trex.prototype = {
         /**
-         * T-rex player initaliser.
-         * Sets the t-rex to blink at random intervals.
+         * Pterodactyl player initaliser.
+         * Sets the pterodactyl to flap while waiting.
          */
         init: function () {
             this.groundYPos = Runner.defaultDimensions.HEIGHT - this.config.HEIGHT -
@@ -1714,7 +1713,7 @@
         },
 
         /**
-         * Draw the t-rex to a particular position.
+         * Draw the pterodactyl to a particular position.
          * @param {number} x
          * @param {number} y
          */
@@ -1763,7 +1762,7 @@
         },
 
         /**
-         * Make t-rex blink at random intervals.
+         * Make pterodactyl flap at random intervals.
          * @param {number} time Current time in milliseconds.
          */
         blink: function (time) {
@@ -1866,7 +1865,7 @@
         },
 
         /**
-         * Reset the t-rex to running at start of game.
+         * Reset the pterodactyl to flying at start of game.
          */
         reset: function () {
             this.yPos = this.groundYPos;
